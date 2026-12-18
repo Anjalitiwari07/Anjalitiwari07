@@ -1,3 +1,5 @@
+![banner](banner.png)
+
 Hi, I am Anjali.
 
 I build data products and pipelines, mostly where the data is messy and the answer has to be explainable.
