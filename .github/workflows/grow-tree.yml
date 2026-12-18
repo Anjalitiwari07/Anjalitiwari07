@@ -1,0 +1,30 @@
+name: grow tree
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  grow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: grow the tree
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/grow_tree.py
+      - name: commit if it grew
+        run: |
+          if git diff --quiet tree.svg; then
+            echo "no growth today"
+          else
+            git config user.name "Anjali Tiwari"
+            git config user.email "anjalitiwariwork@gmail.com"
+            git add tree.svg
+            git commit -m "tree grew a little"
+            git push
+          fi
